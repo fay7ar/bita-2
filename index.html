@@ -6,82 +6,93 @@
   <title>لوحة التحكم — تجريبي</title>
   <style>
     :root{
-      --primary:#6b7280; /* اللون الرمادي */
+      --primary:#6b7280; 
       --primary-dark:#374151;
-      --bg:#f9fafb;
+      --bg:#f3f4f6;
       --card:#ffffff;
       --muted:#9ca3af;
     }
     *{box-sizing:border-box}
-    body{font-family:"Segoe UI",Tahoma,Verdana,sans-serif;background:var(--bg);color:#111827;margin:0}
-    header{position:sticky;top:0;background:linear-gradient(90deg,var(--primary-dark),var(--primary));color:#fff;padding:16px 20px;z-index:10;box-shadow:0 2px 10px rgba(0,0,0,.1)}
-    header h1{margin:0;font-size:20px}
-    .container{padding:18px;max-width:1100px;margin:auto}
+    body{font-family:"Segoe UI",Tahoma,Verdana,sans-serif;background:var(--bg);color:#111827;margin:0; line-height: 1.6;}
+    
+    header{position:sticky;top:0;background:linear-gradient(90deg,var(--primary-dark),var(--primary));color:#fff;padding:15px;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.1); text-align: center;}
+    header h1{margin:0;font-size:18px}
 
-    .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-    .tab{background:var(--card);border:1px solid #e5e7eb;border-radius:10px;padding:10px 14px;cursor:pointer;font-weight:700;color:#374151}
-    .tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+    .container{padding:12px;max-width:1100px;margin:auto}
 
-    .card{background:var(--card);border:1px solid #e5e7eb;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,0.1);padding:14px;margin-bottom:16px}
-    .grid{display:grid;gap:10px}
-    .grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    @media(max-width:820px){.grid-2,.grid-3{grid-template-columns:1fr}}
+    /* تحسين التبويبات للهاتف */
+    .tabs{display:flex; gap:5px; overflow-x: auto; padding-bottom: 10px; margin-bottom:15px; scrollbar-width: none;}
+    .tabs::-webkit-scrollbar {display: none;}
+    .tab{background:var(--card); border:1px solid #e5e7eb; border-radius:8px; padding:8px 12px; cursor:pointer; font-weight:700; color:#374151; white-space: nowrap; font-size: 14px; flex-shrink: 0;}
+    .tab.active{background:var(--primary); color:#fff; border-color:var(--primary)}
 
-    label{font-size:13px;color:#374151;display:block;margin-bottom:5px}
-    input,select,textarea{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:10px;font-size:14px;box-sizing:border-box}
-    button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer}
-    .btn{background:var(--primary);color:#fff;transition:background 0.2s}
-    .btn:hover{background:var(--primary-dark)}
-    .btn.secondary{background:#f3f4f6;color:#111827}
-    .btn.danger{background:#ef4444;color:#fff}
-    .muted{color:var(--muted)}
+    .card{background:var(--card); border:1px solid #e5e7eb; border-radius:12px; box-shadow:0 1px 3px rgba(0,0,0,0.05); padding:15px; margin-bottom:15px}
+    
+    .grid{display:grid; gap:12px}
+    .grid-2{grid-template-columns: repeat(2, 1fr);}
+    .grid-3{grid-template-columns: repeat(3, 1fr);}
 
-    table{width:100%;border-collapse:collapse}
-    th,td{border-bottom:1px solid #f1f5f9;padding:10px;text-align:right;vertical-align:top}
-    th{background:#f8fafc;color:#4b5563}
+    /* تعديل الجريد للهاتف */
+    @media(max-width:768px){
+        .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        .grid-3 div[style*="span 3"] { grid-column: span 1 !important; }
+    }
 
-    .status{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:800}
-    .s-received{background:#e5e7eb;color:#374151}
-    .s-preparing{background:#fef3c7;color:#92400e}
-    .s-on_the_way{background:#dbeafe;color:#1e40af}
-    .s-delivered{background:#d1fae5;color:#065f46}
+    label{font-size:13px; color:#374151; display:block; margin-bottom:5px; font-weight: 600;}
+    input, select, textarea { width:100%; padding:12px; border:1px solid #d1d5db; border-radius:8px; font-size:14px; outline: none; background: #fff;}
+    
+    button{border:0; border-radius:8px; padding:12px 15px; font-weight:700; cursor:pointer; font-size: 14px; width: 100%;}
+    .btn{background:var(--primary); color:#fff;}
+    .btn.secondary{background:#e5e7eb; color:#111827}
+    .btn.danger{background:#fee2e2; color:#ef4444}
+
+    /* تحويل الجداول إلى نظام بطاقات في الهاتف */
+    table { width:100%; border-collapse:collapse; margin-top: 10px;}
+    th { background:#f8fafc; color:#4b5563; padding:12px; font-size: 13px; text-align: right; border-bottom: 2px solid #edf2f7;}
+    td { padding:12px; border-bottom:1px solid #f1f5f9; font-size: 14px;}
+
+    @media (max-width: 600px) {
+        table thead { display: none; }
+        table tr { display: block; border: 1px solid #eee; margin-bottom: 10px; border-radius: 10px; padding: 10px; background: #fff; }
+        table td { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f9f9f9; padding: 8px 0; text-align: left; }
+        table td::before { content: attr(data-label); font-weight: bold; margin-left: 10px; color: #666; }
+        table td:last-child { border-bottom: 0; }
+        .btn { padding: 8px; margin-top: 5px; }
+    }
+
+    .status{display:inline-block; padding:4px 10px; border-radius:20px; font-size:11px; font-weight:800}
+    .s-received{background:#e5e7eb; color:#374151}
+    .s-preparing{background:#fef3c7; color:#92400e}
+    .s-delivered{background:#d1fae5; color:#065f46}
 
     .section{display:none}
     .section.active{display:block}
     
-    .oos-indicator {
-        background: #fee2e2;
-        color: #991b1b;
-        padding: 4px 8px;
-        border-radius: 8px;
-        font-size: 11px;
-        font-weight: 700;
-        display: inline-block;
-    }
+    .oos-indicator { background: #fee2e2; color: #991b1b; padding: 2px 6px; border-radius: 4px; font-size: 10px; margin-right: 5px;}
   </style>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
 </head>
 <body>
   <header>
-    <h1>لوحة التحكم — تجريبي (إدارة النظام والطلبات)</h1>
+    <h1>لوحة التحكم — إدارة النظام</h1>
   </header>
+  
   <div class="container">
     <div class="tabs">
       <div class="tab active" data-target="sec-products">الأصناف</div>
       <div class="tab" data-target="sec-categories">التصنيفات</div>
-      <div class="tab" data-target="sec-areas">مناطق التوصيل</div>
-      <div class="tab" data-target="sec-payments">طرق الدفع</div> 
-      <div class="tab" data-target="sec-orders">الطلبات الواردة</div>
+      <div class="tab" data-target="sec-areas">المناطق</div>
+      <div class="tab" data-target="sec-payments">الدفع</div> 
+      <div class="tab" data-target="sec-orders">الطلبات</div>
     </div>
     
     <section id="sec-products" class="section active">
       <div class="card">
-        <h3 style="margin:0 0 10px">إضافة صنف جديد</h3>
+        <h3 style="margin-top:0">إضافة صنف</h3>
         <div class="grid grid-3">
           <div><label>الاسم</label><input id="prod-name" /></div>
-          <div><label>السعر (دينار)</label><input id="prod-price" type="number" step="0.01" /></div>
+          <div><label>السعر</label><input id="prod-price" type="number" /></div>
           <div><label>التصنيف</label><select id="prod-category"></select></div>
           <div style="grid-column:span 3;"><label>رابط الصورة</label><input id="prod-image" /></div>
           <div style="grid-column:span 3;"><label>الوصف</label><textarea id="prod-description" rows="2"></textarea></div>
@@ -90,70 +101,51 @@
       </div>
       <div class="card">
         <h3>قائمة الأصناف</h3>
-        <table>
-          <thead>
-            <tr><th>#</th><th>الاسم</th><th>التصنيف</th><th>السعر</th><th>الصورة</th><th>إجراءات</th></tr>
-          </thead>
+        <table id="prods-table">
+          <thead><tr><th>الصنف</th><th>التصنيف</th><th>السعر</th><th>إجراء</th></tr></thead>
           <tbody id="prods-tbody"></tbody>
         </table>
       </div>
     </section>
 
+    <section id="sec-orders" class="section">
+      <div class="card">
+        <h3>الطلبات الواردة</h3>
+        <table id="orders-table">
+          <thead><tr><th>العميل</th><th>العناصر</th><th>الإجمالي</th><th>الحالة</th><th>إجراء</th></tr></thead>
+          <tbody id="orders-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="sec-categories" class="section">
-      <div class="card">
-        <h3>إضافة تصنيف</h3>
-        <div class="grid grid-3">
-          <input id="cat-name" placeholder="اسم التصنيف" />
-          <button class="btn" onclick="addCategory()">+ إضافة</button>
+        <div class="card">
+            <h3>إضافة تصنيف</h3>
+            <div class="grid"><input id="cat-name" placeholder="اسم التصنيف" /><button class="btn" onclick="addCategory()">+ إضافة</button></div>
         </div>
-      </div>
-      <div class="card">
-        <table><thead><tr><th>#</th><th>الاسم</th><th>إجراءات</th></tr></thead><tbody id="cats-tbody"></tbody></table>
-      </div>
+        <div class="card"><table id="cats-table"><thead><tr><th>الاسم</th><th>إجراء</th></tr></thead><tbody id="cats-tbody"></tbody></table></div>
     </section>
 
     <section id="sec-areas" class="section">
         <div class="card">
-            <h3>إضافة منطقة توصيل</h3>
-            <div class="grid grid-3">
-                <input id="area-name" placeholder="اسم المنطقة" />
-                <input id="area-price" type="number" placeholder="رسوم التوصيل" />
-                <button class="btn" onclick="addArea()">+ إضافة</button>
-            </div>
+            <h3>مناطق التوصيل</h3>
+            <div class="grid"><input id="area-name" placeholder="المنطقة" /><input id="area-price" type="number" placeholder="السعر" /><button class="btn" onclick="addArea()">+ إضافة</button></div>
         </div>
-        <div class="card">
-            <table><thead><tr><th>#</th><th>المنطقة</th><th>الرسوم</th><th>إجراءات</th></tr></thead><tbody id="areas-tbody"></tbody></table>
-        </div>
+        <div class="card"><table><thead><tr><th>المنطقة</th><th>الرسوم</th><th>إجراء</th></tr></thead><tbody id="areas-tbody"></tbody></table></div>
     </section>
 
     <section id="sec-payments" class="section">
         <div class="card">
             <h3>طرق الدفع</h3>
-            <div class="grid grid-3">
-                <input id="pay-name" placeholder="مثال: كاش، بطاقة" />
-                <button class="btn" onclick="addPaymentMethod()">+ إضافة</button>
-            </div>
+            <div class="grid"><input id="pay-name" placeholder="طريقة الدفع" /><button class="btn" onclick="addPaymentMethod()">+ إضافة</button></div>
         </div>
-        <div class="card">
-            <table id="payments-table"><thead><tr><th>#</th><th>الطريقة</th><th>إجراءات</th></tr></thead><tbody id="payments-tbody"></tbody></table>
-        </div>
+        <div class="card"><table><thead><tr><th>الطريقة</th><th>إجراء</th></tr></thead><tbody id="payments-tbody"></tbody></table></div>
     </section>
 
-    <section id="sec-orders" class="section">
-      <div class="card">
-        <h3>الطلبات الجديدة</h3>
-        <table style="font-size: 13px;">
-          <thead>
-            <tr><th>#</th><th>الوقت</th><th>العميل</th><th>التفاصيل</th><th>العناصر</th><th>الإجمالي</th><th>الحالة</th><th>إجراءات</th></tr>
-          </thead>
-          <tbody id="orders-tbody"></tbody>
-        </table>
-      </div>
-    </section>
   </div>
 
 <script>
-  // بيانات Firebase الجديدة (Hendam-ly)
+  // Firebase Config (Keep same)
   const firebaseConfig = {
     apiKey: "AIzaSyAq2G3dh6WarRBzNc8VJOSNeOu2FJpaLOM",
     authDomain: "hendam-ly.firebaseapp.com",
@@ -168,7 +160,7 @@
 
   let categories = {}, products = {}, deliveryAreas = {}, paymentMethods = {}, orders = {};
 
-  // Tabs
+  // Tabs Logic
   document.querySelectorAll('.tab').forEach(tab => {
     tab.addEventListener('click', () => {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -178,7 +170,6 @@
     });
   });
 
-  // Loaders
   function loadAll(){
     db.ref('categories').on('value', s => { categories = s.val() || {}; renderCategories(); });
     db.ref('products').on('value', s => { products = s.val() || {}; renderProducts(); });
@@ -187,13 +178,12 @@
     db.ref('orders').on('value', s => { orders = s.val() || {}; renderOrders(); });
   }
 
-  // --- Renderers (Products, Cats, Areas, Payments) - مختصره للوضوح ---
   function renderCategories() {
     const tbody = document.getElementById('cats-tbody');
     const select = document.getElementById('prod-category');
     tbody.innerHTML = ''; select.innerHTML = '';
-    Object.keys(categories).forEach((k, i) => {
-      tbody.innerHTML += `<tr><td>${i+1}</td><td>${categories[k].name}</td><td><button class="btn danger" onclick="deleteData('categories/${k}')">حذف</button></td></tr>`;
+    Object.keys(categories).forEach((k) => {
+      tbody.innerHTML += `<tr><td data-label="الاسم">${categories[k].name}</td><td><button class="btn danger" onclick="deleteData('categories/${k}')">حذف</button></td></tr>`;
       select.innerHTML += `<option value="${categories[k].name}">${categories[k].name}</option>`;
     });
   }
@@ -201,17 +191,17 @@
   function renderProducts() {
     const tbody = document.getElementById('prods-tbody');
     tbody.innerHTML = '';
-    Object.keys(products).forEach((k, i) => {
+    Object.keys(products).forEach((k) => {
       const p = products[k];
       tbody.innerHTML += `<tr>
-        <td>${i+1}</td>
-        <td>${p.name} ${p.outOfStock ? '<span class="oos-indicator">نافد</span>':''}</td>
-        <td>${p.category}</td>
-        <td>${p.price}د</td>
-        <td><img src="${p.image}" width="40"></td>
+        <td data-label="الصنف"><img src="${p.image}" width="30" style="vertical-align:middle; margin-left:5px"> ${p.name} ${p.outOfStock ? '<span class="oos-indicator">نافد</span>':''}</td>
+        <td data-label="التصنيف">${p.category}</td>
+        <td data-label="السعر">${p.price}د</td>
         <td>
-          <button class="btn secondary" onclick="toggleOOS('${k}', ${p.outOfStock})">توفر</button>
-          <button class="btn danger" onclick="deleteData('products/${k}')">حذف</button>
+          <div style="display:flex; gap:5px">
+            <button class="btn secondary" onclick="toggleOOS('${k}', ${p.outOfStock})">توفر</button>
+            <button class="btn danger" onclick="deleteData('products/${k}')">حذف</button>
+          </div>
         </td>
       </tr>`;
     });
@@ -219,15 +209,15 @@
 
   function renderAreas() {
     const tbody = document.getElementById('areas-tbody'); tbody.innerHTML = '';
-    Object.keys(deliveryAreas).forEach((k, i) => {
-        tbody.innerHTML += `<tr><td>${i+1}</td><td>${deliveryAreas[k].name}</td><td>${deliveryAreas[k].price}د</td><td><button class="btn danger" onclick="deleteData('deliveryAreas/${k}')">حذف</button></td></tr>`;
+    Object.keys(deliveryAreas).forEach((k) => {
+        tbody.innerHTML += `<tr><td data-label="المنطقة">${deliveryAreas[k].name}</td><td data-label="الرسوم">${deliveryAreas[k].price}د</td><td><button class="btn danger" onclick="deleteData('deliveryAreas/${k}')">حذف</button></td></tr>`;
     });
   }
 
   function renderPaymentMethods() {
     const tbody = document.getElementById('payments-tbody'); tbody.innerHTML = '';
-    Object.keys(paymentMethods).forEach((k, i) => {
-        tbody.innerHTML += `<tr><td>${i+1}</td><td>${paymentMethods[k].name}</td><td><button class="btn danger" onclick="deleteData('paymentMethods/${k}')">حذف</button></td></tr>`;
+    Object.keys(paymentMethods).forEach((k) => {
+        tbody.innerHTML += `<tr><td data-label="الطريقة">${paymentMethods[k].name}</td><td><button class="btn danger" onclick="deleteData('paymentMethods/${k}')">حذف</button></td></tr>`;
     });
   }
 
@@ -235,29 +225,26 @@
     const tbody = document.getElementById('orders-tbody');
     tbody.innerHTML = '';
     const sorted = Object.entries(orders).sort(([,a],[,b]) => b.createdAt - a.createdAt);
-    sorted.forEach(([k, o], i) => {
-      const items = (o.items || []).map(it => `${it.qty}x ${it.name}`).join('<br>');
+    sorted.forEach(([k, o]) => {
+      const items = (o.items || []).map(it => `${it.qty}x ${it.name}`).join(', ');
       tbody.innerHTML += `<tr>
-        <td>${i+1}</td>
-        <td>${new Date(o.createdAt).toLocaleString('ar-LY')}</td>
-        <td>${o.customerPhone}</td>
-        <td>${o.customerArea}<br>${o.method}<br>${o.payment}</td>
-        <td>${items}</td>
-        <td><b>${o.total.toFixed(2)}د</b></td>
-        <td><span class="status s-${o.status}">${getStatusText(o.status)}</span></td>
+        <td data-label="العميل">${o.customerPhone}<br><small>${new Date(o.createdAt).toLocaleString('ar-LY')}</small></td>
+        <td data-label="العناصر">${items}</td>
+        <td data-label="الإجمالي"><b>${o.total.toFixed(2)}د</b></td>
+        <td data-label="الحالة"><span class="status s-${o.status}">${getStatusText(o.status)}</span></td>
         <td>
-          <select onchange="updateStatus('${k}', this.value)">
+          <select onchange="updateStatus('${k}', this.value)" style="margin-bottom:5px">
             <option value="received" ${o.status==='received'?'selected':''}>استلام</option>
             <option value="preparing" ${o.status==='preparing'?'selected':''}>تجهيز</option>
             <option value="delivered" ${o.status==='delivered'?'selected':''}>تم</option>
           </select>
-          <button class="btn danger" onclick="deleteData('orders/${k}')">حذف</button>
+          <button class="btn danger" onclick="deleteData('orders/${k}')" style="padding:5px">حذف</button>
         </td>
       </tr>`;
     });
   }
 
-  // --- Actions ---
+  // Same Actions Logic
   function addProduct() {
     const name = document.getElementById('prod-name').value;
     const price = Number(document.getElementById('prod-price').value);
